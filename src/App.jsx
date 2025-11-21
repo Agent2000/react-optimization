@@ -6,6 +6,7 @@ import { CategoryLayout } from "./layout/categoryLayout";
 import { getCharacters, getEpisodes, getLocations } from "./services/api";
 import { Episode } from "./pages/episode";
 import { Location } from "./pages/location";
+import { NotFound } from "./pages/notFound";
 
 function App() {
   const characters = getCharacters();
@@ -48,6 +49,7 @@ function App() {
         <Route path={"/locations"} element={<CategoryLayout name={"Локации"} data={locations} />}>
           <Route path={":id"} element={<Location />} />
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );
