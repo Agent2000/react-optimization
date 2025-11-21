@@ -17,16 +17,24 @@ function App() {
       <h2>Приветствую во Вселенной "Рика и Морти"! </h2>
       <ul>
         <li>
-          <NavLink to={"/"}>Главная</NavLink>
+          <NavLink className={({ isActive }) => (isActive ? "red" : null)} to={"/"}>
+            Главная
+          </NavLink>
         </li>
         <li>
-          <NavLink to={"/characterList"}>Герои</NavLink>
+          <NavLink className={({ isActive }) => (isActive ? "red" : null)} to={"/characterList"}>
+            Герои
+          </NavLink>
         </li>
         <li>
-          <NavLink to={"/episodes"}>Эпизоды</NavLink>
+          <NavLink className={({ isActive }) => (isActive ? "red" : null)} to={"/episodes"}>
+            Эпизоды
+          </NavLink>
         </li>
         <li>
-          <NavLink to={"/locations"}>Локации</NavLink>
+          <NavLink className={({ isActive }) => (isActive ? "red" : null)} to={"/locations"}>
+            Локации
+          </NavLink>
         </li>
       </ul>
       <Routes>
