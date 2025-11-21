@@ -1,18 +1,20 @@
 import { NavLink, Route, Routes } from "react-router-dom";
 import "./App.css";
-import { CharactersList } from "./pages/characterList";
-import { Episodes } from "./pages/episodes";
-import { Locations } from "./pages/locations";
 import { Home } from "./pages/home";
 import { Character } from "./pages/character";
 import { CategoryLayout } from "./layout/categoryLayout";
-import { getCharacters } from "./services/api";
+import { getCharacters, getEpisodes, getLocations } from "./services/api";
+import { Episode } from "./pages/episode";
+import { Location } from "./pages/location";
 
 function App() {
   const characters = getCharacters();
+  const episodes = getEpisodes();
+  const locations = getLocations();
+
   return (
     <>
-      <h3>Приветствую во Вселенной "Рика и Морти"! </h3>
+      <h2>Приветствую во Вселенной "Рика и Морти"! </h2>
       <ul>
         <li>
           <NavLink to={"/"}>Главная</NavLink>
@@ -29,12 +31,15 @@ function App() {
       </ul>
       <Routes>
         <Route path={"/"} element={<Home />} />
-        <Route path="/characterList" element={<CategoryLayout data={characters} />}>
-          <Route index element={<CharactersList />} />
+        <Route path="/characterList" element={<CategoryLayout name={"Герои"} data={characters} />}>
           <Route path={":id"} element={<Character />} />
         </Route>
-        <Route path={"/episodes"} element={<Episodes />} />
-        <Route path={"/locations"} element={<Locations />} />
+        <Route path={"/episodes"} element={<CategoryLayout name={"Эпизоды"} data={episodes} />}>
+          <Route path={":id"} element={<Episode />} />
+        </Route>
+        <Route path={"/locations"} element={<CategoryLayout name={"Локации"} data={locations} />}>
+          <Route path={":id"} element={<Location />} />
+        </Route>
       </Routes>
     </>
   );

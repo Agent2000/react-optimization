@@ -12,6 +12,14 @@ export function getEpisodes() {
   return episodes;
 }
 
+export function getEpisodeById(id) {
+  return episodes.find((episode) => episode.id === Number(id));
+}
+
 export function getLocations() {
   return locations;
+}
+
+export function getLocationById(id) {
+  return locations.find((location) => location.id === Number(id));
 }

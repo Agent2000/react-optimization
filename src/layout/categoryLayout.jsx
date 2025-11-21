@@ -2,10 +2,10 @@ import { Outlet } from "react-router-dom";
 import { Category } from "../components/category";
 
 export function CategoryLayout(props) {
-  const { data } = props;
+  const { name, data } = props;
   return (
     <>
-      <h1>Герои</h1>
+      <h3>{name}</h3>
       <Category data={data} />
       <Outlet />
     </>

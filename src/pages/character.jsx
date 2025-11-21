@@ -8,7 +8,7 @@ export function Character() {
 
   return (
     <>
-      <Element data={character} name={"Герои"} />
+      <Element data={character} />
     </>
   );
 }
