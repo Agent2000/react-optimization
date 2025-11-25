@@ -7,6 +7,7 @@ import { getCharacters, getEpisodes, getLocations } from "./services/api";
 import { Episode } from "./pages/episode";
 import { Location } from "./pages/location";
 import { NotFound } from "./pages/notFound";
+import { NavItem } from "./components/navItem";
 
 function App() {
   const characters = getCharacters();
@@ -18,24 +19,16 @@ function App() {
       <h2>Приветствую во Вселенной "Рика и Морти"! </h2>
       <ul>
         <li>
-          <NavLink className={({ isActive }) => (isActive ? "red" : null)} to={"/"}>
-            Главная
-          </NavLink>
+          <NavItem name={"Главная"} to={"/"} />
         </li>
         <li>
-          <NavLink className={({ isActive }) => (isActive ? "red" : null)} to={"/characterList"}>
-            Герои
-          </NavLink>
+          <NavItem name={"Герои"} to={"characterList"} />
         </li>
         <li>
-          <NavLink className={({ isActive }) => (isActive ? "red" : null)} to={"/episodes"}>
-            Эпизоды
-          </NavLink>
+          <NavItem name={"Эпизоды"} to={"episodes"} />
         </li>
         <li>
-          <NavLink className={({ isActive }) => (isActive ? "red" : null)} to={"/locations"}>
-            Локации
-          </NavLink>
+          <NavItem name={"Локации"} to={"locations"} />
         </li>
       </ul>
       <Routes>
