@@ -11,8 +11,6 @@ import { Login } from "./pages/login";
 import { MainLayout } from "./layout/mainLayout";
 import { AuthProvider } from "./context/authProvider";
 import { CategoryRoute } from "./components/categoryRoute";
-import { CategoryMainLayout } from "./layout/categoryMainLayout";
-import { PrivateRoute } from "./components/privateRoute";
 
 function App() {
   const characters = getCharacters();

@@ -1,9 +1,11 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/authProvider";
 
 export function Login() {
   const auth = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from || "/";
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -11,7 +13,7 @@ export function Login() {
     const userName = formData.get("username");
 
     auth.signin(userName, () => {
-      navigate("/");
+      navigate(from, { replace: true });
     });
   };
 
