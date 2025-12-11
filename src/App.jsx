@@ -7,7 +7,10 @@ import { getCharacters, getEpisodes, getLocations } from "./services/api";
 import { Episode } from "./pages/episode";
 import { Location } from "./pages/location";
 import { NotFound } from "./pages/notFound";
-import { NavItem } from "./components/navItem";
+import { Login } from "./pages/login";
+import { MainLayout } from "./layout/mainLayout";
+import { AuthProvider } from "./context/authProvider";
+import { CategoryRoute } from "./components/categoryRoute";
 
 function App() {
   const characters = getCharacters();
@@ -15,36 +18,26 @@ function App() {
   const locations = getLocations();
 
   return (
-    <>
-      <h2>Приветствую во Вселенной "Рика и Морти"! </h2>
-      <ul>
-        <li>
-          <NavItem name={"Главная"} to={"/"} />
-        </li>
-        <li>
-          <NavItem name={"Герои"} to={"characterList"} />
-        </li>
-        <li>
-          <NavItem name={"Эпизоды"} to={"episodes"} />
-        </li>
-        <li>
-          <NavItem name={"Локации"} to={"locations"} />
-        </li>
-      </ul>
+    <AuthProvider>
       <Routes>
-        <Route path={"/"} element={<Home />} />
-        <Route path="/characterList" element={<CategoryLayout name={"Герои"} data={characters} />}>
-          <Route path={":id"} element={<Character />} />
+        <Route element={<MainLayout />}>
+          <Route path={"/"} element={<Home />} />
+          <Route element={<CategoryRoute />}>
+            <Route path="/characterList" element={<CategoryLayout name={"Герои"} data={characters} />}>
+              <Route path={":id"} element={<Character />} />
+            </Route>
+            <Route path={"/episodes"} element={<CategoryLayout name={"Эпизоды"} data={episodes} />}>
+              <Route path={":id"} element={<Episode />} />
+            </Route>
+            <Route path={"/locations"} element={<CategoryLayout name={"Локации"} data={locations} />}>
+              <Route path={":id"} element={<Location />} />
+            </Route>
+          </Route>
         </Route>
-        <Route path={"/episodes"} element={<CategoryLayout name={"Эпизоды"} data={episodes} />}>
-          <Route path={":id"} element={<Episode />} />
-        </Route>
-        <Route path={"/locations"} element={<CategoryLayout name={"Локации"} data={locations} />}>
-          <Route path={":id"} element={<Location />} />
-        </Route>
+        <Route path={"/login"} element={<Login />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </>
+    </AuthProvider>
   );
 }
 
