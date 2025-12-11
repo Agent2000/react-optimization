@@ -1,16 +1,22 @@
-import { NavLink, Route, Routes } from "react-router-dom";
-import "./App.css";
-import { Home } from "./pages/home";
-import { Character } from "./pages/character";
-import { CategoryLayout } from "./layout/categoryLayout";
+import { lazy } from "react";
+import { Route, Routes } from "react-router-dom";
 import { getCharacters, getEpisodes, getLocations } from "./services/api";
-import { Episode } from "./pages/episode";
-import { Location } from "./pages/location";
-import { NotFound } from "./pages/notFound";
-import { Login } from "./pages/login";
 import { MainLayout } from "./layout/mainLayout";
 import { AuthProvider } from "./context/authProvider";
 import { CategoryRoute } from "./components/categoryRoute";
+import "./App.css";
+
+const Home = lazy(() => import("./pages/home"));
+const Character = lazy(() => import("./pages/character").then((module) => ({ default: module.Character })));
+const Episode = lazy(() => import("./pages/episode").then((module) => ({ default: module.Episode })));
+const Location = lazy(() => import("./pages/location").then((module) => ({ default: module.Location })));
+const Login = lazy(() => import("./pages/login").then((module) => ({ default: module.Login })));
+const NotFound = lazy(() => import("./pages/notFound").then((module) => ({ default: module.NotFound })));
+const CategoryLayout = lazy(() =>
+  import("./layout/categoryLayout").then((module) => ({
+    default: module.CategoryLayout,
+  }))
+);
 
 function App() {
   const characters = getCharacters();
