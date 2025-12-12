@@ -4,7 +4,9 @@ export function Element(props) {
     <>
       <h3>Описание</h3>
       {Object.entries(data)
-        .filter(([key]) => key !== "id")
+        .filter(([key, value]) => {
+          return typeof value === "string" || typeof value === "number";
+        })
         .map(([key, value]) => (
           <div key={key}>{value}</div>
         ))}
