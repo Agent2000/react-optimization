@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { Category } from "../components/category";
+import ErrorBoundary from "../components/ErrorBoundary";
 
 export function CategoryLayout(props) {
   const { name, data } = props;
@@ -7,7 +8,9 @@ export function CategoryLayout(props) {
     <>
       <h3>{name}</h3>
       <Category data={data} />
-      <Outlet />
+      <ErrorBoundary>
+        <Outlet />
+      </ErrorBoundary>
     </>
   );
 }
