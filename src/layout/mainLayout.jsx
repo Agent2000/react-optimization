@@ -7,7 +7,6 @@ export function MainLayout() {
   return (
     <>
       <HeaderComponent />
-      {/* <h2>Приветствую во Вселенной "Рика и Морти"! </h2> */}
       <AuthStatus />
       <Outlet />
     </>
