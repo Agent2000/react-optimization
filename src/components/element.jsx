@@ -3,10 +3,10 @@ export function Element(props) {
   return (
     <>
       <h3>Описание</h3>
-      {Object.entries(data)
-        .filter(([key]) => key !== "id")
-        .map(([key, value]) => (
-          <div key={key}>{value}</div>
+      {Object.values(data)
+        .filter((value) => typeof value === "string" || typeof value === "number")
+        .map((value, index) => (
+          <div key={index}>{value}</div>
         ))}
     </>
   );

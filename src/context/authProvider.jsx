@@ -8,7 +8,6 @@ export function useAuth() {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(localStorage.getItem("user") || null);
-  console.log(user);
 
   const signin = (newUser, callback) => {
     setUser(newUser);

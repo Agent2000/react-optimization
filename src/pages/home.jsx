@@ -1,4 +1,4 @@
-export function Home() {
+function Home() {
   return (
     <>
       <p>
@@ -11,3 +11,5 @@ export function Home() {
     </>
   );
 }
+
+export default Home;

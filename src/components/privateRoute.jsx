@@ -6,7 +6,6 @@ export function PrivateRoute({ children }) {
   const location = useLocation();
 
   if (auth.user === null) {
-    console.log(auth);
     return <Navigate to={"/login"} state={{ from: location.pathname }} replace />;
   }
   return children;
