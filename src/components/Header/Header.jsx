@@ -1,8 +1,9 @@
-import { Anchor, Burger, Container, Group } from "@mantine/core";
+import { Anchor, Burger, Button, Container, Group } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { MantineLogo } from "@mantinex/mantine-logo";
 import classes from "./Header.module.css";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/authProvider";
 
 const links = [
   { link: "/", label: "Главная" },
@@ -12,6 +13,9 @@ const links = [
 ];
 
 export function HeaderComponent() {
+  const auth = useAuth();
+  const navigate = useNavigate();
+
   const [opened, { toggle }] = useDisclosure(false);
 
   const items = links.map((link) => (
@@ -25,15 +29,40 @@ export function HeaderComponent() {
     </Anchor>
   ));
 
+  const handleLogin = () => {
+    navigate("/login");
+  };
+
+  const handleSignout = () => {
+    auth.signout(() => {
+      navigate("/");
+    });
+  };
+
   return (
     <header className={classes.header}>
       <Container size="md" className={classes.inner}>
-        <MantineLogo size={28} />
-        <Group gap={5} visibleFrom="xs">
-          {items}
-        </Group>
+        <Group justify="space-between" w="100%">
+          <Group gap={5}>
+            <MantineLogo size={28} />
 
-        <Burger opened={opened} onClick={toggle} hiddenFrom="xs" size="sm" />
+            <Group gap={5} visibleFrom="xs">
+              {items}
+            </Group>
+          </Group>
+          <Group gap="sm">
+            <Group visibleFrom="sm">
+              {!auth.user && "Авторизуйтесь!"}
+              {!auth.user && (
+                <Button onClick={handleLogin} variant="default">
+                  Log in
+                </Button>
+              )}
+              {auth.user && <Button onClick={handleSignout}>Sign up</Button>}
+            </Group>
+            <Burger opened={opened} onClick={toggle} hiddenFrom="xs" size="sm" />
+          </Group>
+        </Group>
       </Container>
     </header>
   );
