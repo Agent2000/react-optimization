@@ -1,3 +1,5 @@
+import { MantineProvider } from "@mantine/core";
+import "@mantine/core/styles.css";
 import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import { MainLayout } from "./layout/mainLayout";
@@ -21,24 +23,26 @@ const CategoryLayout = lazy(() =>
 function App() {
   return (
     <AuthProvider>
-      <Routes>
-        <Route element={<MainLayout />}>
-          <Route path={"/"} element={<Home />} />
-          <Route element={<CategoryRoute />}>
-            <Route path="/characterList" element={<CategoryLayout name={"Герои"} categoryName={"character"} />}>
-              <Route path={":id"} element={<CategoryItem categoryName={"character"} />} />
-            </Route>
-            <Route path={"/episodes"} element={<CategoryLayout name={"Эпизоды"} categoryName={"episode"} />}>
-              <Route path={":id"} element={<Episode />} />
-            </Route>
-            <Route path={"/locations"} element={<CategoryLayout name={"Локации"} categoryName={"location"} />}>
-              <Route path={":id"} element={<Location />} />
+      <MantineProvider>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route path={"/"} element={<Home />} />
+            <Route element={<CategoryRoute />}>
+              <Route path="/characterList" element={<CategoryLayout name={"Герои"} categoryName={"character"} />}>
+                <Route path={":id"} element={<CategoryItem categoryName={"character"} />} />
+              </Route>
+              <Route path={"/episodes"} element={<CategoryLayout name={"Эпизоды"} categoryName={"episode"} />}>
+                <Route path={":id"} element={<Episode />} />
+              </Route>
+              <Route path={"/locations"} element={<CategoryLayout name={"Локации"} categoryName={"location"} />}>
+                <Route path={":id"} element={<Location />} />
+              </Route>
             </Route>
           </Route>
-        </Route>
-        <Route path={"/login"} element={<Login />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+          <Route path={"/login"} element={<Login />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </MantineProvider>
     </AuthProvider>
   );
 }
