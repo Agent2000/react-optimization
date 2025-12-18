@@ -44,8 +44,6 @@ export function HeaderComponent() {
       <Container size="md" className={classes.inner}>
         <Group justify="space-between" w="100%">
           <Group gap={5}>
-            <MantineLogo size={28} />
-
             <Group gap={5} visibleFrom="xs">
               {items}
             </Group>
