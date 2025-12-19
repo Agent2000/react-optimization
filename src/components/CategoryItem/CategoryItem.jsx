@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import { Element } from "./element";
+import { Element } from "../Element/Element";
 
 export function CategoryItem({ categoryName }) {
   const { id } = useParams();

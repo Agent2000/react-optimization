@@ -1,12 +1,11 @@
 import { Outlet } from "react-router-dom";
-import { NavItem } from "../components/navItem";
-import { AuthStatus } from "../components/authStatus";
-import { HeaderComponent } from "../components/Header/Header";
+import { AuthStatus } from "../components";
+import { Header } from "../components";
 
 export function MainLayout() {
   return (
     <>
-      <HeaderComponent />
+      <Header />
       <AuthStatus />
       <Outlet />
     </>

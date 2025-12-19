@@ -1,5 +1,4 @@
-// import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/authProvider";
+import { useAuth } from "../../context/authProvider";
 
 export function AuthStatus() {
   const auth = useAuth();

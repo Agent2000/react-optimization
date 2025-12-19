@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { Element } from "../components/element";
+import { Element } from "../components";
 import { getLocationById } from "../services/api";
 
 export function Location() {

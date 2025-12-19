@@ -1,6 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { Category } from "../components/category";
-import ErrorBoundary from "../components/ErrorBoundary";
+import { Category } from "../components";
 
 export function CategoryLayout(props) {
   const { name, categoryName } = props;

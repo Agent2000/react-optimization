@@ -12,7 +12,7 @@ const links = [
   { link: "/locations", label: "Локации" },
 ];
 
-export function HeaderComponent() {
+export function Header() {
   const auth = useAuth();
   const navigate = useNavigate();
 
