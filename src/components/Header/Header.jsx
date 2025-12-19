@@ -53,10 +53,10 @@ export function HeaderComponent() {
               {!auth.user && "Авторизуйтесь!"}
               {!auth.user && (
                 <Button onClick={handleLogin} variant="default">
-                  Log in
+                  Войти
                 </Button>
               )}
-              {auth.user && <Button onClick={handleSignout}>Sign up</Button>}
+              {auth.user && <Button onClick={handleSignout}>Выйти</Button>}
             </Group>
             <Burger opened={opened} onClick={toggle} hiddenFrom="xs" size="sm" />
           </Group>
