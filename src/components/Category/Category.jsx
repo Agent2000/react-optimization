@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { useSearchCategory } from "../hooks/useSearchCategory";
+import { useSearchCategory } from "../../hooks/useSearchCategory";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function Category(props) {

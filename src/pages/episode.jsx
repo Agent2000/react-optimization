@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { getEpisodeById } from "../services/api";
-import { Element } from "../components/element";
+import { Element } from "../components";
 
 export function Episode() {
   const params = useParams();
